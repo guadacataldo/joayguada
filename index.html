@@ -1,0 +1,1642 @@
+
+
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.02">
+
+<title>Para Vos Joa ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Parisienne&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet">
+
+<style>
+
+html{scroll-behavior:smooth;}
+
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+color:#5a4a42;
+background:linear-gradient(160deg,#fff7ed,#fdebd3,#fff3e6);
+}
+
+/* INTRO CON PASSWORD */
+
+#intro{
+position:fixed;
+inset:0;
+background:linear-gradient(160deg,#0f0f14,#1c1c26);
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:9999;
+flex-direction:column;
+gap:20px;
+overflow:hidden;
+}
+
+/* LOVE animado */
+
+#intro h1{
+color:#ff4d6d;
+font-size:80px;
+letter-spacing:10px;
+margin:0;
+animation:latido 1.2s infinite;
+}
+
+@keyframes latido{
+0%{transform:scale(1);}
+25%{transform:scale(1.1);}
+40%{transform:scale(.95);}
+60%{transform:scale(1.12);}
+100%{transform:scale(1);}
+}
+
+/* corazones flotando */
+
+.intro-heart{
+position:absolute;
+color:#ff8fab;
+animation:floatUp linear infinite;
+opacity:.7;
+}
+
+@keyframes floatUp{
+from{
+transform:translateY(100vh);
+}
+to{
+transform:translateY(-10vh);
+}
+}
+
+#intro h1{
+color:red;
+font-size:55px;
+letter-spacing:8px;
+margin:0;
+}
+
+.pass-box{
+display:flex;
+flex-direction:column;
+gap:10px;
+align-items:center;
+}
+
+.pass-box input{
+padding:14px;
+border-radius:14px;
+border:none;
+font-size:20px;
+text-align:center;
+width:200px;
+}
+
+.pass-box button{
+padding:12px 25px;
+border:none;
+border-radius:14px;
+background:#ff8fab;
+color:white;
+font-size:18px;
+cursor:pointer;
+}
+
+/* corazones que caen */
+
+.falling-heart{
+position:fixed;
+top:-20px;
+font-size:20px;
+animation:fall 3s linear forwards; /* más rápido */
+pointer-events:none;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh);
+opacity:.3;
+}
+}
+
+/* reveal */
+
+.reveal{
+opacity:0;
+transform:translateY(30px);
+transition:opacity 1.7s ease, transform 1.7s ease;
+}
+
+.reveal.visible{
+opacity:1;
+transform:translateY(0);
+}
+
+/* secciones */
+
+.section{
+   width:100%;
+    max-width:100vw; /* ocupar todo el ancho de la pantalla */
+    padding-left:10px;   /* menos padding */
+    padding-right:10px;
+    box-sizing:border-box;
+    margin:0 auto;
+ margin:120px auto;   /* 👈 magia */
+text-align:center;
+border-bottom:0;
+
+}
+
+img{
+    max-width:100%;
+    height:auto;
+}
+
+.card{
+    width:100%
+    max-width:100%;
+    padding: 20px;
+    border-radius: 20px;
+    background: #fffaf4; /* cremita real */
+background: rgba(255,250,244,0.6);
+    backdrop-filter: blur(8px);
+    box-shadow: 
+        0 20px 60px rgba(0,0,0,0.15),
+        0 5px 15px rgba(0,0,0,0.08);
+    margin: auto;
+margin-bottom:40px; 
+transition: transform 0.4s ease;
+}
+
+.card:hover{
+    transform: scale(1.01);
+}
+
+.card iframe{
+    width:100% !important;
+    max-width:100% !important;
+}
+
+.script{
+font-family:'Parisienne';
+font-size:55px;
+color:#ff8fab;
+}
+
+/* carta */
+
+.envelope {
+    position: relative;
+    width: 220px;
+    height: 150px;
+    background: #f8b6c2;
+    border-radius: 12px;
+    margin: 40px auto;
+    cursor: pointer;
+}
+
+/* SOLAPA */
+.flap {
+    position: absolute;
+    top: -75px;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 110px solid transparent;
+    border-right: 110px solid transparent;
+    border-bottom: 75px solid #ffd1dc; /* ahora apunta hacia abajo */
+    
+	transform: rotateX(180deg);
+    transform-origin: bottom;
+    transition: 0.6s;
+}
+
+/* animación al abrir */
+.envelope.open .flap {
+    transform: rotateX(0deg);
+}
+
+
+.paper{
+position:absolute;
+width:100%;
+max-width:9999px; 
+left:50%;
+top:35px;
+background:#ffffff; /* BLANCO REAL */
+color:#333;
+border-radius:12px;
+padding:22px;
+font-family:'Playfair Display',serif;
+font-size:17px;
+line-height:1.3;
+box-shadow:0 10px 25px rgba(0,0,0,.12);
+opacity:0;
+transform:translateY(40px);
+transition:1s;
+z-index:5;
+border:1px solid #eee;
+transform: translateX(-50%) translateY(40px);
+ word-wrap: break-word;
+
+}
+
+@media (max-width: 600px){
+    .paper{
+        max-width: 90%;   /* casi todo el ancho de la pantalla */
+        font-size: 17px;  /* ajustar tamaño del texto si es necesario */
+ padding: 15px;
+    }
+}
+
+
+.show-letter{
+transform:translateX(-50%) translateY(-180px);
+opacity:1;
+}
+
+
+
+/* sorpresa juego*/
+
+#sorpresa{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.85);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    opacity:0;
+    pointer-events:none;
+    transition:0.6s;
+  z-index:99999;
+backdrop-filter: blur(6px);
+	
+}
+
+#sorpresa img{
+    max-width:85%;
+    border-radius:22px;
+     box-shadow:
+        0 25px 80px rgba(0,0,0,0.6),
+        0 0 40px rgba(255,150,170,0.3);
+
+    transform:scale(0.7);
+    transition:0.6s;
+}
+
+#sorpresa.show{
+    opacity:1;
+    pointer-events:auto;
+}
+
+#sorpresa.show img{
+    transform:scale(1);
+}
+
+
+
+/* contador */
+
+#counter{
+    margin-top:25px;
+    font-size:1.6rem;
+    text-align:center;
+    padding:20px;
+    border-radius:18px;
+    font-family: 'Playfair Display', serif;
+    background: rgba(255,255,255,0.55);
+    backdrop-filter: blur(10px);
+    box-shadow:0 10px 30px rgba(0,0,0,0.12);
+    letter-spacing:1px;
+}
+
+
+#anniversaryMessage{
+    text-align:center;
+    font-size:1.4rem;
+    margin-top:15px;
+    color:#d46a84;
+    animation: fadeIn 2s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1;}
+}
+
+
+/* galeria */
+
+.gallery{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 2 columnas */
+  gap:10px; /* espacio entre fotos */
+ margin-top:10px;
+width:100%;
+}
+
+
+.gallery img{
+  width:100%;
+ height:auto;
+  object-fit:cover;
+  border-radius:10px;
+
+  cursor:pointer;
+  transition:.4s;
+
+ box-shadow:0 6px 18px rgba(0,0,0,0.18);
+}
+
+@media (max-width:600px){
+
+    .gallery{
+    grid-template-columns: repeat(2, 1fr);
+    gap:5px;
+width:100%; 
+    }
+
+    .gallery img{
+    min-height:200px; 
+    border-radius:10px;
+width:100%; 
+    }
+
+}
+
+
+.gallery img:hover{
+transform:scale(1.08) rotate(0deg);
+}
+  box-shadow: 0 8px 15px rgba(0,0,0,0.3); 
+  opacity:0;
+  transform: translateY(30px) rotate(calc(-3deg + 6deg * var(--i))); 
+  animation: appear 0.8s forwards;
+    transform: scale(1.08);
+    filter: brightness(1.1);
+}
+
+/* animación para que aparezcan suavemente */
+@keyframes appear{
+  to{
+    opacity:1;
+    transform: translateY(0) rotate(var(--i));
+  }
+}
+
+/* efecto hover/tap */
+.gallery img:hover{
+  transform: scale(1.05) rotate(0deg);
+  box-shadow: 0 12px 20px rgba(0,0,0,0.4);
+}
+
+
+
+/* mapa */
+
+.map{
+    width:100%;
+    max-width:100%;
+    height:220px;
+
+    display:block;
+
+    border:0;
+    border-radius:18px;
+}
+
+
+@media (max-width:600px){
+
+    .map{
+        height:200px;
+    }
+
+}
+
+.map-container{
+    width:100%;
+    overflow:hidden;
+    border-radius:18px;
+box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+
+/* juego */
+
+.game-box{
+position:relative;
+height:220px;
+border-radius:20px;
+background:rgba(255,255,255,.6);
+overflow:hidden;
+ border-bottom:0;
+}
+
+.catch{
+position:absolute;
+font-size:42px;
+cursor:pointer;
+}
+
+/* frase juego */
+
+#gameMsg{
+font-size:80px;
+opacity:0;
+transition:1s;
+animation:latido 1.2s infinite;
+margin-top:10px;
+}
+
+
+.final{
+font-size:28px;
+color:#ff8fab;
+max-width:600px;
+margin:auto;
+font-family:'Playfair Display',serif;
+line-height:1.6;
+
+}
+
+/* viewer */
+
+#viewer{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.9);
+display:none;
+justify-content:center;
+align-items:center;
+}
+
+#viewer img{
+max-width:90%;
+border-radius:20px;
+}
+
+
+.music-btn{ 
+position:fixed; 
+right:15px; 
+bottom:15px; 
+background:#ff8fab; 
+border:none; 
+width:65px; 
+height:65px; 
+border-radius:50%; 
+color:white; 
+font-size:26px; 
+cursor:pointer; 
+z-index:999999;   
+}
+
+.open-btn{
+    margin-top:40px;
+    padding:10px 28px;
+    font-size:18px;
+    letter-spacing:2px;
+    background:linear-gradient(135deg,#ff9fb2,#ffc7d1);
+    color:white;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    box-shadow:0 4px 12px rgba(255,182,193,0.4);
+    transition:0.3s;
+}
+
+.open-btn:hover{
+    transform:scale(1.08);
+    box-shadow:0 6px 18px rgba(255,182,193,0.6);
+}
+
+.open-btn:active{
+    transform:scale(.96);
+}
+
+
+body{
+    overflow-x:hidden;
+}
+
+
+.section{
+    width:100%;
+    max-width:100vw;
+    padding-left:18px;
+    padding-right:18px;
+    box-sizing:border-box;
+}
+
+.card{
+    width:100%;
+    max-width:520px;
+    margin:auto;
+}
+
+*{
+    box-sizing:border-box;
+}
+
+html, body{
+    width:100%;
+    overflow-x:hidden;
+}
+ 
+.reloj-card{
+    padding:15px 20px;
+}
+
+
+/* texto final */
+
+#finalScreen{
+position:fixed;
+inset:0;
+background:#000;
+display:flex;
+justify-content:center;
+align-items:center;
+opacity:0;
+pointer-events:none;
+transition:2.5s;
+z-index:999999;
+}
+
+.final-text{
+color:white;
+font-size:44px;
+text-align:center;
+font-family:'Playfair Display',serif;
+opacity:0;
+transform:translateY(60px);
+transition:2.5s;
+max-width:700px;
+padding:20px;
+}
+
+#finalScreen.show{
+opacity:1;
+pointer-events:auto;
+}
+
+#finalScreen.show .final-text{
+opacity:1;
+transform:translateY(0);
+}
+
+
+/* nuevos corazones */
+#goldHeart{ display:none; }
+#badHeart{ display:none; }
+
+
+/* mesnaje oculto */
+
+#secretBtn{
+position:fixed;
+bottom:30px;
+left:50%;
+transform:translateX(-50%) scale(.8);
+background:#ff8fab;
+color:white;
+padding:14px 26px;
+border-radius:40px;
+cursor:pointer;
+opacity:0;
+transition:1s;
+z-index:9999;
+box-shadow:0 10px 25px rgba(0,0,0,.25);
+}
+
+#secretBtn.show{
+opacity:1;
+transform:translateX(-50%) scale(1);
+transition:1s;
+}
+
+#secretBox{
+position:fixed;
+bottom:100px;
+left:50%;
+transform:translateX(-50%);
+background:white;
+padding:20px;
+border-radius:20px;
+width:260px;
+text-align:center;
+opacity:0;
+pointer-events:none;
+transition:.6s;
+box-shadow:0 20px 60px rgba(0,0,0,.3);
+z-index:9999;
+}
+
+#secretBox img{
+width:100%;
+border-radius:14px;
+margin-bottom:10px;
+}
+
+#secretBox.show{
+opacity:1;
+pointer-events:auto;
+}
+
+
+/* planes futuros */
+.plans{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:14px;
+margin-top:10px;
+}
+
+.plan{
+background:rgba(255,255,255,.6);
+padding:18px;
+border-radius:18px;
+font-size:18px;
+cursor:pointer;
+transition:.35s;
+backdrop-filter:blur(6px);
+box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+.plan:hover{
+transform:translateY(-6px) scale(1.03);
+box-shadow:0 15px 30px rgba(0,0,0,.15);
+}
+
+@media(max-width:600px){
+.plans{
+grid-template-columns:1fr;
+}
+}
+
+
+/* mensaje de voz */
+
+.voz-section{
+    text-align:center;
+    padding:70px 20px;
+}
+
+.boton-voz{
+    background:#ffffff;
+    color:#ff6b81;
+    border:2px solid #ff6b81;
+    padding:14px 26px;
+    font-size:17px;
+    border-radius:40px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.boton-voz:hover{
+    background:#ff6b81;
+    color:white;
+    transform:scale(1.07);
+}
+
+.voz-section{
+    position:relative;
+    padding:120px 20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-top:-4px;
+    margin-bottom:-4px;
+	padding:120px 20px;
+
+
+    background:linear-gradient(
+        to bottom,
+
+ 	  #fff3e6 0%,     /* mismo fondo de la web */
+        #fbd1dc 28%,
+        #f7b6c4 40%,
+        #f1a8b7 50%,    /* centro más intenso */
+        #f7b6c4 60%,
+        #fbd1dc 82%,
+        #fff3e6 100%
+    );
+
+    overflow:hidden;
+
+.voz-section::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        to bottom,
+        rgba(255,255,255,.25),
+        transparent 40%
+    );
+    pointer-events:none;
+}
+
+
+
+}
+
+
+
+.luces::before,
+.luces::after{
+    content:"";
+    position:absolute;
+    width:300px;
+    height:300px;
+    background:radial-gradient(circle, rgba(255,120,150,.25), transparent 70%);
+    filter:blur(60px);
+}
+
+.luces::before{
+    top:-80px;
+    left:-80px;
+}
+
+.luces::after{
+    bottom:-80px;
+    right:-80px;
+}
+
+.voz-card{
+    position:relative;
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(12px);
+    padding:50px 35px;
+    border-radius:25px;
+    text-align:center;
+    color:white;
+    max-width:420px;
+    box-shadow:0 10px 40px rgba(0,0,0,.4);
+}
+
+.icono-latido{
+    font-size:42px;
+    margin-bottom:15px;
+    animation:latido 1.6s infinite;
+}
+
+@keyframes latido{
+    0%{transform:scale(1);}
+    25%{transform:scale(1.15);}
+    40%{transform:scale(1);}
+    60%{transform:scale(1.12);}
+    100%{transform:scale(1);}
+}
+
+.boton-voz{
+    margin-top:15px;
+    background:#ff6b81;
+    border:none;
+    color:white;
+    padding:14px 26px;
+    font-size:16px;
+    border-radius:30px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.boton-voz:hover{
+    transform:scale(1.08);
+}
+
+
+.music-btn{
+    position:fixed;
+    right:15px;
+    bottom:15px;
+    z-index:999999;
+
+    opacity:0;          /* 👈 oculto */
+    pointer-events:none; /* no se puede tocar */
+
+    transition:0.4s;
+}
+
+
+/* boton de subir foto */
+
+#upload_widget{
+    padding:14px 26px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    background:linear-gradient(135deg,#ff9fb2,#ffc7d1);
+    color:white;
+    cursor:pointer;
+    box-shadow:0 6px 18px rgba(255,182,193,0.5);
+    transition:.3s;
+}
+
+#upload_widget:hover{
+    transform:scale(1.06);
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+<div id="sorpresa">
+    <img src="foto-sorpresa.jpg">
+</div>
+
+
+
+
+<div id="secretBtn" onclick="abrirSecreto()">
+💌 Mensaje secreto
+</div>
+
+<div id="secretBox">
+   <img src="foto-secreta.jpg">
+   <p>
+      Si lees esto me debes un helado teamoo graciasss de pistacho porfavor ❤️
+   </p>
+</div>
+
+
+
+<div id="finalScreen" onclick="cerrarFinal()">
+   <div class="final-text">
+      Gracias por estos meses… ❤️<br><br>
+      Esto recién empieza.
+      
+      </div>
+   </div>
+</div>
+
+
+<div id="intro">
+    <h1>LOVE</h1>
+    <button onclick="entrar()" class="open-btn">
+Abrir ❤️
+</button>
+
+
+
+</div>
+
+
+
+
+<!-- TODO TU HTML ORIGINAL SIGUE IGUAL DESDE ACÁ -->
+
+<!-- CARTA -->
+
+<div class="section reveal">
+<div class="card">
+
+<div class="script">⁀➴ ♡</div>
+
+<div class="envelope" onclick="abrirCarta()" id="sobre">
+<div class="flap"></div>
+
+<div class="paper" id="letter"></div>
+
+</div>
+</div>
+</div>
+
+<!-- CONTADOR SOLO -->
+<div class="section reveal">
+
+<div class="card reloj-card">
+
+<h2>⏳ Nuestro Tiempo Juntos ⏳</h2>
+<div id="counter"></div>
+<div id="anniversaryMessage"></div>
+
+</div>
+</div>
+
+<!-- en tu body -->
+<audio id="musica" loop>
+  <source src="tu-cancion.mp3" type="audio/mpeg">
+</audio>
+
+<!-- botón para activar la música -->
+
+<button class="music-btn" onclick="toggleMusic()" id="musicBtn">
+  ▶️
+</button>
+
+
+<!-- BOOK DE FOTOS -->
+<div class="section reveal">
+<div class="card">
+
+
+<h2>Book de Fotos </h2>
+
+<div class="gallery" id="gallery">
+</div>
+
+
+<button id="upload_widget" style="margin-bottom:16px;">
+❤️ Agregar nuevos recuerdos ❤️
+</button>
+
+
+
+</div>
+</div>
+
+<!-- MAPA -->
+<div class="section reveal">
+<div class="card">
+
+
+<h2> ⋆˙⟡ Donde Empezó Todo ⋆˙⟡˖ </h2>
+
+<div class="map-container">
+    <iframe class="map"
+src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3398.077581638986!2d-68.50942612438507!3d-31.604333874175648!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMzHCsDM2JzE1LjYiUyA2OMKwMzAnMjQuNyJX!5e0!3m2!1ses!2sar!4v1771007850438!5m2!1ses!2sar"
+width="400" 
+height="300" 
+style="border:0;" 
+allowfullscreen="" 
+loading="lazy">
+referrerpolicy="no-referrer-when-downgrade"
+</iframe>
+
+</div>
+
+</div>
+</div>
+
+<!-- JUEGO -->
+<div class="section reveal">
+<div class="card">
+
+<h2>🕹️ Mini juego 🕹️</h2>
+<p>Tocá los 10 corazones </p>
+
+<p style="font-size:22px; font-weight:600;">
+Corazones tocados: <span id="tapCounter">0</span>
+</p>
+
+<div class="game-box">
+<div class="catch" id="heart">❤️</div>
+<div class="catch" id="goldHeart">💛</div>
+<div class="catch" id="badHeart">💔</div>
+
+</div>
+
+<div id="gameMsg">
+❤️
+</div>
+
+</div>
+</div>
+
+
+<div class="section reveal">
+<div class="card">
+
+<h2> Futuros planes que quiero hacer con vos </h2>
+<p style="opacity:.7; margin-bottom:25px;">
+No importa cuándo… solo que sea juntos ❤️
+</p>
+
+<div class="plans">
+
+<div class="plan">
+- Dormir en el medano -
+</div>
+
+<div class="plan">
+- Ir a subir una montaña -
+</div>
+
+<div class="plan">
+- Picnic a algun lado lindo -
+</div>
+
+<div class="plan">
+- Ir a un bar -
+</div>
+
+<div class="plan">
+- Pastas caseras y vinito blanco -
+</div>
+
+<div class="plan">
+- VER LA PELI DE MANDALORIAN (osea vamos a tener q ver un resumen de la serie o verla) -
+</div>
+
+<div class="plan">
+- Ir al karting -
+</div>
+
+<div class="plan">
+- Ir al cine 4D -
+</div>
+
+<div class="plan">
+- Seguir saliendo a caminar o en bici por cualquier lado -
+</div>
+
+<div class="plan">
+- Ir al pool -
+</div>
+
+<div class="plan">
+continuara...
+</div>
+
+
+</div>
+
+</div>
+</div>
+
+
+<section class="voz-section">
+
+    <div class="luces"></div>
+
+    <div class="voz-card">
+        <div class="icono-latido">🎧</div>
+
+        <h2>Un mensaje para vos</h2>
+        <p>tocá el botón</p>
+
+        <button id="btnVoz" class="boton-voz">
+            ▶ Escuchar mensaje
+        </button>
+
+        <audio id="audioVoz">
+            <source src="mi-voz.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+</section>
+
+
+
+<!-- FRASE FINAL -->
+<div class="section reveal">
+<div class="card">
+
+<div class="final">
+Gracias por ser mi apoyo, mi amor y mi mejor amigo. Sos y siempre vas a ser la casualidad más bonita que tengo en mi vida y si me dieran otra oportunidad te volvería a elegir siempre - Te amo vida 💕
+</div>
+
+</div>
+</div>
+
+<div id="viewer" onclick="this.style.display='none'">
+<img id="big">
+</div>
+
+
+/* nube para la pagina */
+
+<script src="https://upload-widget.cloudinary.com/global/all.js"></script>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+import {
+    getDatabase,
+    ref,
+    push,
+    onValue
+} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDkiUjBtg0Krw4EtCY87F_HVXNYgFU8Tlk",
+  authDomain: "joayguada.firebaseapp.com",
+  databaseURL: "https://joayguada-default-rtdb.firebaseio.com",
+  projectId: "joayguada",
+  storageBucket: "joayguada.firebasestorage.app",
+  messagingSenderId: "1043079763118",
+  appId: "1:1043079763118:web:eebd52edd54bab1a6d093f"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+const fotosRef = ref(db, "fotos");
+
+
+/* subir fotos a la nube */
+
+const widget = cloudinary.createUploadWidget({
+
+    cloudName: "dcyox4syy",
+    uploadPreset: "paginajoa"
+
+}, (error, result) => {
+
+    if (!error &&
+        result &&
+        result.event === "success") {
+
+        push(fotosRef, {
+
+            url: result.info.secure_url,
+            fecha: Date.now()
+
+        });
+
+    }
+
+});
+
+document.getElementById("upload_widget")
+.addEventListener("click", () => {
+  widget.open();
+});
+
+
+const gallery = document.getElementById("gallery");
+
+onValue(fotosRef, (snapshot) => {
+
+    gallery.innerHTML = "";
+
+    const datos = snapshot.val();
+
+    if (!datos) return;
+
+    Object.values(datos).forEach(foto => {
+
+        const img = document.createElement("img");
+
+        img.src = foto.url;
+        img.onclick = () => ver(img);
+
+        gallery.appendChild(img);
+
+    });
+
+});
+
+
+
+/* musica */
+
+const musica = document.getElementById("musica");
+const musicBtn = document.getElementById("musicBtn");
+
+function toggleMusic(){
+
+    if(musica.paused){
+        musica.play();
+        musicBtn.innerHTML = "⏸️"; // cambia icono
+    }else{
+        musica.pause();
+        musicBtn.innerHTML = "▶️";
+    }
+
+}
+
+
+
+
+/* mensaje de voz */
+
+const audioVoz = document.getElementById("audioVoz");
+const btnVoz = document.getElementById("btnVoz");
+
+btnVoz.addEventListener("click", ()=>{
+
+    if(audioVoz.paused){
+
+        if(typeof musica !== "undefined"){
+            musica.pause();
+        }
+
+        audioVoz.play();
+        btnVoz.innerHTML = "⏸ Pausar mensaje";
+
+    }else{
+        audioVoz.pause();
+        btnVoz.innerHTML = "▶ Escuchar mensaje";
+    }
+
+});
+
+
+
+
+
+
+/* planes futuros */
+document.querySelectorAll(".plan").forEach(plan=>{
+
+plan.onclick=()=>{
+
+let heart=document.createElement("div");
+heart.innerHTML="❤️";
+heart.style.position="fixed";
+
+heart.style.left=event.clientX+"px";
+heart.style.top=event.clientY+"px";
+
+heart.style.fontSize="22px";
+heart.style.pointerEvents="none";
+
+document.body.appendChild(heart);
+
+heart.animate([
+{transform:"translateY(0)",opacity:1},
+{transform:"translateY(-80px)",opacity:0}
+],{
+duration:900
+});
+
+setTimeout(()=>heart.remove(),900);
+
+}
+
+});
+
+
+
+/* mesanje final pantalla negra */
+
+let finalMostrado=false;
+
+window.addEventListener("scroll",()=>{
+
+if(finalMostrado) return;
+
+if(window.innerHeight + window.scrollY >= document.body.offsetHeight - 50){
+
+finalMostrado=true;
+
+setTimeout(()=>{
+document.getElementById("finalScreen").classList.add("show");
+},9000);
+
+}
+
+});
+
+function cerrarFinal(){
+document.getElementById("finalScreen").classList.remove("show");
+}
+
+
+
+
+/* Mensaje secreto */
+
+setTimeout(()=>{
+document.getElementById("secretBtn").classList.add("show");
+},60000);
+
+
+function abrirSecreto(){
+
+const box=document.getElementById("secretBox");
+const btn=document.getElementById("secretBtn");
+
+box.classList.add("show");
+
+// ocultar botón suavemente
+btn.style.opacity="0";
+btn.style.pointerEvents="none";
+
+setTimeout(()=>{
+box.classList.remove("show");
+},7000);
+
+}
+
+if(navigator.vibrate){
+navigator.vibrate([40,30,40]);
+}
+
+
+
+/* carta que se escribe sola */
+
+const textoCarta = `❤️ Medio Año ❤️  Gracias por aparecer y compartir tu vida conmigo.
+No sabía qué regalarte para que te quede para siempre,
+y me acordé que para algo sé programar. Así que hice esta mini página de nosotros,
+con recuerdos, momentos y todo lo que nos hace ser nosotros.Espero que te guste mucho.Te amo`;
+
+
+
+/* modo noche */
+
+const hora = new Date().getHours();
+
+if(hora >= 21 || hora <= 6){
+
+document.body.style.background =
+"linear-gradient(160deg,#0f172a,#111827,#020617)";
+
+document.body.style.color="#f1f5f9";
+
+document.querySelectorAll(".card").forEach(card=>{
+card.style.background="rgba(30,41,59,0.6)";
+card.style.color="white";
+});
+}
+
+
+/* juego sorpresa */
+function explosionCorazones(){
+
+    for(let i=0;i<25;i++){
+
+        let heart=document.createElement("div");
+
+        heart.innerHTML="❤️";
+        heart.style.position="fixed";
+
+        heart.style.left="50%";
+        heart.style.top="50%";
+
+        heart.style.fontSize=(Math.random()*25+20)+"px";
+
+        heart.style.transform="translate(-50%,-50%)";
+        heart.style.pointerEvents="none";
+
+        document.body.appendChild(heart);
+
+        let x=(Math.random()-0.5)*600;
+        let y=(Math.random()-0.5)*600;
+
+        heart.animate([
+            {transform:"translate(-50%,-50%)",opacity:1},
+            {transform:`translate(${x}px, ${y}px)`,opacity:0}
+        ],{
+            duration:900,
+            easing:"ease-out"
+        });
+
+        setTimeout(()=>heart.remove(),900);
+    }
+}
+
+document.getElementById("sorpresa").onclick = function(){
+    this.classList.remove("show");
+}
+
+
+/* PASSWORD */
+
+window.entrar = function(){
+
+document.getElementById("intro").style.display="none";
+
+const btn = document.querySelector(".music-btn");
+btn.style.opacity = "1";
+btn.style.pointerEvents = "auto";
+
+if(navigator.vibrate){ 
+navigator.vibrate([120,50,120]); 
+} 
+}
+
+
+/* corazones intro */
+
+for(let i=0;i<25;i++){
+
+let heart=document.createElement("div");
+heart.className="intro-heart";
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*25+15)+"px";
+heart.style.animationDuration=(Math.random()*3+2)+"s";
+
+document.getElementById("intro").appendChild(heart);
+}
+
+/* reveal */
+
+const reveals=document.querySelectorAll(".reveal");
+
+window.addEventListener("load", () => {
+    const reveals = document.querySelectorAll(".reveal");
+    reveals.forEach((el, i) => {
+        // animación escalonada: cada sección aparece con un pequeño retraso
+        setTimeout(() => {
+            el.classList.add("visible");
+        }, i * 300); // 300ms entre cada sección
+    });
+});
+
+
+/* carta */
+
+function abrirCarta(){
+
+sobre.classList.toggle("open");
+letter.classList.toggle("show-letter");
+
+if(navigator.vibrate){
+navigator.vibrate(120);
+}
+
+if(sobre.classList.contains("open")){
+ escribirCarta();
+}
+
+function escribirCarta(){
+
+let i=0;
+letter.innerHTML="";
+
+function escribir(){
+ if(i < textoCarta.length){
+   letter.innerHTML += textoCarta.charAt(i);
+   i++;
+   setTimeout(escribir,35); // velocidad
+ }
+}
+
+escribir();
+}
+
+
+/* corazones SOLO cuando se abre */
+if(sobre.classList.contains("open")){
+
+for(let i=0;i<25;i++){
+let h=document.createElement("div");
+h.className="falling-heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.transform = `rotate(${Math.random()*360}deg)`;
+h.style.fontSize = (Math.random()*25+10)+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),3000);
+}
+
+}
+}
+
+
+/* contador */
+
+window.onload = function() {
+
+const startDate = new Date("2025-08-17T00:00:00");
+
+function updateCounter() {
+
+    const now = new Date();
+
+    let years = now.getFullYear() - startDate.getFullYear();
+    let months = now.getMonth() - startDate.getMonth();
+    let days = now.getDate() - startDate.getDate();
+
+    if (days < 0) {
+        months--;
+        const lastMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+        days += lastMonth.getDate();
+    }
+
+    if (months < 0) {
+        years--;
+        months += 12;
+    }
+
+    const hours = now.getHours();
+    const minutes = now.getMinutes();
+    const seconds = now.getSeconds();
+
+    document.getElementById("counter").innerHTML =
+        `${years} Años ❤︎ ${months} Meses ❤︎ ${days} Días<br>
+        ${hours}h ${minutes}m ${seconds}s`;
+
+    // 🎉 Mensaje automático
+    if(now.getDate() === startDate.getDate()){
+        document.getElementById("anniversaryMessage").innerHTML =
+        "💌 Hoy cumplimos otro mes juntos 💌";
+    } else {
+        document.getElementById("anniversaryMessage").innerHTML = "";
+    }
+}
+
+setInterval(updateCounter, 1000);
+updateCounter();
+
+}
+
+
+/* viewer */
+
+function ver(img){
+viewer.style.display="flex";
+big.src=img.src;
+}
+
+/* juego */
+
+let puntos=0;
+const heart=document.getElementById("heart");
+const goldHeart=document.getElementById("goldHeart");
+const badHeart=document.getElementById("badHeart");
+const gameMsg = document.getElementById("gameMsg");
+const tapCounter=document.getElementById("tapCounter");
+
+let velocidad = 650; // cuanto menor, más rápido
+
+let movimiento = setInterval(moverCorazon, velocidad);
+
+function moverCorazon(){
+    heart.style.top = Math.random()*170+"px";
+    heart.style.left = Math.random()*85+"%";
+// aparece a veces
+goldHeart.style.display = Math.random() > .75 ? "block":"none";
+badHeart.style.display = Math.random() > .80 ? "block":"none";
+
+goldHeart.style.top=Math.random()*170+"px";
+goldHeart.style.left=Math.random()*85+"%";
+
+badHeart.style.top=Math.random()*170+"px";
+badHeart.style.left=Math.random()*85+"%";
+
+}
+
+goldHeart.onclick=()=>{
+puntos+=2;
+tapCounter.innerText=puntos;
+}
+
+badHeart.onclick=()=>{
+puntos--;
+if(puntos<0) puntos=0;
+tapCounter.innerText=puntos;
+}
+
+
+heart.onclick=()=>{
+
+puntos++;
+tapCounter.innerText = puntos;
+
+for(let i=0;i<8;i++){
+let s=document.createElement("div");
+s.className="sparkle";
+s.style.left=heart.getBoundingClientRect().left+"px";
+s.style.top=heart.getBoundingClientRect().top+"px";
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),1000);
+}
+
+if(puntos >= 10){
+document.querySelector(".game-box").style.background =
+"linear-gradient(45deg,#ffd6e0,#ffe5ec)";
+gameMsg.style.opacity="1";
+heart.style.display="none";
+
+if(puntos == 3){
+    clearInterval(movimiento);
+    velocidad = 450;
+    movimiento = setInterval(moverCorazon, velocidad);
+}
+
+if(puntos == 6){
+    clearInterval(movimiento);
+    velocidad = 280;
+    movimiento = setInterval(moverCorazon, velocidad);
+}
+
+if(puntos >= 8 && navigator.vibrate){
+    navigator.vibrate(40);
+}
+
+explosionCorazones();
+    setTimeout(()=>{
+        document.getElementById("sorpresa").classList.add("show");
+    },600);
+
+if(navigator.vibrate){
+navigator.vibrate([80,40,80]);
+}
+}
+
+};
+
+
+
+
+
+</script>
+</body>
+</html>
